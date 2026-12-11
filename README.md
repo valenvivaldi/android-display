@@ -109,6 +109,16 @@ For lower latency, connect your Android device via USB:
 3. Start the server (it sets up ADB reverse forwarding for every attached device, and for phones plugged in later)
 4. Open the Android app and connect
 
+### Android TV / Chromecast with Google TV
+
+The same APK runs on Android TV and shows up in the TV launcher. A TV has no touchscreen, so it is a display only (no touch input), and it connects over WiFi: pick WiFi, the server is found by mDNS, and press OK on Connect (the remote's D-pad moves between the controls; OK on the IP field opens the on-screen keyboard). Back should leave the display (not tried on a TV).
+
+1. On the TV: Settings > System > About, press OK on "Android TV OS build" 7 times, then Settings > System > Developer options > turn on USB debugging (this also enables network ADB).
+2. `adb connect <tv-ip>:5555` (accept the prompt on the TV), then `adb -s <tv-ip>:5555 install -r client/app/build/outputs/apk/debug/app-debug.apk`.
+3. Open the app from the TV's app list, or `adb shell monkey -p com.androidmac.client.legacy 1`.
+
+The virtual display is created at the TV's resolution (1080p or 4K, whatever the TV reports), so a lower `scale` in the Mac app helps over WiFi.
+
 ## Protocol
 
 | Channel       | Protocol | Direction     | Purpose                    |
