@@ -73,6 +73,8 @@ class MainActivity : AppCompatActivity() {
         connectButton = findViewById(R.id.connectButton)
         connectionMode = findViewById(R.id.connectionMode)
         connectButton.setOnClickListener { onConnectClicked() }
+        // With a remote (Android TV) focus starts on Connect, so one OK press connects.
+        connectButton.requestFocus()
 
         // WiFi / USB 模式切換
         connectionMode.setOnCheckedChangeListener { _, checkedId ->
